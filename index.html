@@ -1,7 +1,4 @@
-### Part 2 of 3
 
-```html
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -210,9 +207,14 @@ input {
     inset: 0;
     display: none;
     align-items: center;
-    justify-content: center;
-    padding: 25px 18px 85px;
-    overflow: hidden;
+    justify-content: flex-start;
+    padding: 25px 18px 105px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(177,123,53,.5) rgba(255,255,255,.18);
 }
 
 .page.active {
@@ -220,10 +222,26 @@ input {
     animation: pageFade .75s cubic-bezier(.2,.7,.2,1) both;
 }
 
+.page::-webkit-scrollbar {
+    width: 6px;
+}
+
+.page::-webkit-scrollbar-track {
+    background: rgba(255,255,255,.18);
+}
+
+.page::-webkit-scrollbar-thumb {
+    background: rgba(177,123,53,.42);
+    border-radius: 20px;
+}
+
 .page > section {
     width: 100%;
-    max-height: 100%;
-    overflow: hidden;
+    max-height: none;
+    overflow: visible;
+    flex: 0 0 auto;
+    margin-top: auto;
+    margin-bottom: auto;
 }
 
 @keyframes pageFade {
@@ -647,8 +665,8 @@ input {
 
 #finalPage .final-card {
     width: min(760px,100%);
-    max-height: 100%;
-    overflow: hidden;
+    max-height: none;
+    overflow: visible;
     margin: auto;
     padding: clamp(20px,4vh,38px) clamp(16px,4vw,45px);
         border: 1px solid #c99b62;
@@ -1535,6 +1553,10 @@ function showPage(pageNumber) {
                 "active",
                 index === currentPage
             );
+
+            if (index === currentPage) {
+                page.scrollTop = 0;
+            }
 
         }
     );
