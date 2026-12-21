@@ -1,0 +1,2065 @@
+### Part 2 of 3
+
+```html
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Forever ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #f8e9e5;
+    color: #633345;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* A softer, dreamier romantic atmosphere */
+body {
+    isolation: isolate;
+}
+
+body::before {
+    animation: romanticGlow 16s ease-in-out infinite alternate;
+}
+
+@keyframes romanticGlow {
+    from { filter: saturate(1); transform: scale(1); }
+    to   { filter: saturate(1.12); transform: scale(1.035); }
+}
+
+/* Tiny twinkling lights in the background */
+.romantic-stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.romantic-star {
+    position: absolute;
+    color: rgba(177,123,53,.62);
+    font-size: 11px;
+    opacity: 0;
+    animation: starTwinkle 4.5s ease-in-out infinite;
+    text-shadow: 0 0 12px rgba(255,221,174,.8);
+}
+
+@keyframes starTwinkle {
+    0%, 100% { opacity: 0; transform: scale(.65) rotate(0deg); }
+    45%, 60% { opacity: .75; transform: scale(1.15) rotate(35deg); }
+}
+
+/* Gentle rose-petal drift */
+.rose-petal {
+    position: fixed;
+    top: -35px;
+    z-index: 1;
+    pointer-events: none;
+    color: rgba(190,92,125,.58);
+    font-size: 20px;
+    animation: petalDrift linear forwards;
+    filter: drop-shadow(0 3px 5px rgba(143,64,89,.12));
+}
+
+@keyframes petalDrift {
+    0% { transform: translate3d(0,-5vh,0) rotate(0deg); opacity: 0; }
+    12% { opacity: .72; }
+    55% { transform: translate3d(35px,55vh,0) rotate(180deg); }
+    100% { transform: translate3d(-25px,110vh,0) rotate(360deg); opacity: 0; }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(255,255,255,.95), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(255,210,190,.7), transparent 40%),
+        linear-gradient(135deg,#fbe9e6,#f7dce1,#fff1df);
+    z-index: -2;
+}
+
+body::after {
+    content: "✧";
+    position: fixed;
+    font-size: 350px;
+    color: rgba(177,123,53,.07);
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* PASSWORD SCREEN */
+
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background:
+        radial-gradient(circle at top,#fff0e8,transparent 60%),
+        linear-gradient(145deg,#f6dce1,#f9e9db,#f5d4dc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.lock-box {
+    width: 100%;
+    max-width: 430px;
+    padding: 45px 25px;
+    border: 2px solid #c99b62;
+    outline: 1px solid rgba(177,123,53,.35);
+    outline-offset: 7px;
+    background: rgba(255,255,255,.65);
+    border-radius: 12px;
+    box-shadow: 0 15px 50px rgba(143,64,89,.12);
+}
+
+.lock-box .symbol {
+    font-size: 55px;
+    color: #b17b35;
+    margin-bottom: 15px;
+}
+
+.lock-box h1 {
+    font-family: 'Great Vibes',cursive;
+    font-size: 48px;
+    color: #9b5266;
+    font-weight: normal;
+}
+
+.lock-box p {
+    margin: 15px 0 25px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #9b5266;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #c99b62;
+    border-radius: 6px;
+    background: #fffaf4;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+    color: #633345;
+}
+
+.gold-btn {
+    margin-top: 20px;
+    padding: 14px 30px;
+    border: none;
+    background: linear-gradient(90deg,#d9ad72,#f7dfae,#d9ad72);
+    color: #713b4e;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 2px;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.gold-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(177,123,53,.25);
+}
+
+#error {
+    color: #bd5369;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* MAIN WEBSITE */
+
+#mainContent {
+    display: none;
+    position: fixed;
+    inset: 0;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* PAGE SYSTEM */
+
+.page {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 18px 85px;
+    overflow: hidden;
+}
+
+.page.active {
+    display: flex;
+    animation: pageFade .75s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.page > section {
+    width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* PAGE NAVIGATION */
+
+.page-nav {
+    position: fixed;
+    z-index: 1500;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 13px 16px max(13px,env(safe-area-inset-bottom));
+    background: linear-gradient(to top,rgba(248,233,229,.98),rgba(248,233,229,.78),transparent);
+}
+
+.page-nav button {
+    border: 1px solid #c99b62;
+    border-radius: 30px;
+    padding: 11px 22px;
+    min-width: 105px;
+    background: linear-gradient(90deg,#d9ad72,#f7dfae,#d9ad72);
+    color: #713b4e;
+    font-family: 'Poppins',sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(143,64,89,.12);
+}
+
+.page-nav button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.page-indicator {
+    min-width: 62px;
+    color: #9b5266;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* COMMON ELEMENTS */
+
+.small-heading {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #b17b35;
+}
+
+.divider {
+    color: #c28e50;
+    font-size: 25px;
+    margin: 18px 0;
+    text-shadow: 0 0 14px rgba(201,155,98,.28);
+    animation: dividerGlow 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes dividerGlow {
+    from { opacity: .72; text-shadow: 0 0 5px rgba(201,155,98,.18); }
+    to   { opacity: 1; text-shadow: 0 0 17px rgba(201,155,98,.48); }
+}
+
+/* PAGE 1 */
+
+.hero {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 12px;
+    position: relative;
+}
+
+.top-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #b17b35;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(65px,12vw,120px);
+    color: #9b5266;
+    font-weight: normal;
+    text-shadow: 0 5px 20px rgba(143,64,89,.12);
+}
+
+.hero h2 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(18px,4vw,32px);
+    font-weight: normal;
+    letter-spacing: 4px;
+    margin-top: 15px;
+    color: #704052;
+}
+
+.hero .subtitle {
+    margin-top: 18px;
+    color: #815365;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 22px;
+    line-height: 1.6;
+}
+
+.hero .divider {
+    margin: 18px 0;
+}
+
+.scroll-text {
+    position: absolute;
+    bottom: 5px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #a66a7b;
+}
+
+/* PAGE 2: COUNTDOWN */
+
+.countdown-section {
+    padding: 20px;
+    background: rgba(255,255,255,.3);
+    border-top: 1px solid rgba(198,162,100,.4);
+    border-bottom: 1px solid rgba(198,162,100,.4);
+}
+
+.countdown-section h2 {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(48px,8vw,75px);
+    color: #9b5266;
+    margin-top: 15px;
+    font-weight: normal;
+}
+
+.countdown-message {
+    max-width: 650px;
+    margin: 18px auto;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 21px;
+    line-height: 1.6;
+    color: #704052;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 25px auto;
+}
+
+.time-box {
+    width: 90px;
+    padding: 16px 8px;
+    border: 1px solid #d3ae7a;
+    background: rgba(255,255,255,.8);
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(143,64,89,.08);
+}
+
+.time-box span {
+    display: block;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 38px;
+    color: #9b5266;
+}
+
+.time-box small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b17b35;
+}
+
+.newyear-wish {
+    font-family: 'Great Vibes',cursive;
+    font-size: 35px;
+    color: #a4516b;
+    margin-top: 22px;
+}
+
+/* FLOATING WORDS */
+
+.floating-word {
+    position: fixed;
+    bottom: -50px;
+    color: #b65c79;
+    font-family: 'Great Vibes',cursive;
+    font-size: 25px;
+    pointer-events: none;
+    animation: floatUp 12s linear forwards;
+    z-index: 0;
+    opacity: .65;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: .7; }
+    80% { opacity: .5; }
+    100% {
+        transform: translateY(-110vh) rotate(15deg);
+        opacity: 0;
+    }
+}
+
+/* PAGE 3: LAST YEAR'S PROMISES */
+
+.promises {
+    padding: 15px 10px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.section-heading {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(42px,7vw,70px);
+    color: #9b5266;
+    font-weight: normal;
+    line-height: 1.1;
+}
+
+.section-subtitle {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-top: 12px;
+    color: #815365;
+}
+
+.memory-message {
+    max-width: 650px;
+    margin: 18px auto 0;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: #704052;
+}
+
+.letter-container {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.letter {
+    background:
+        radial-gradient(circle at 50% 0%,rgba(255,255,255,.95),transparent 58%),
+        linear-gradient(145deg,#fff8ed,#f9e4d4);
+    color: #713b4e;
+    padding: 20px 15px;
+    border: 4px double #c99b62;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .4s;
+    min-height: 165px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(143,64,89,.12);
+    position: relative;
+    overflow: hidden;
+}
+
+.letter::before {
+    content: "♡";
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    color: rgba(180,105,126,.22);
+    font-size: 22px;
+    font-family: 'Cormorant Garamond',serif;
+}
+
+.letter:active {
+    transform: scale(.98);
+}
+
+.letter:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 40px rgba(143,64,89,.2);
+}
+
+.letter .icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.letter h3 {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.letter p {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* LETTER POPUP */
+
+#letterModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(68,27,44,.78);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.letter-paper {
+    background: #fff5e6;
+    color: #633345;
+    border: 6px double #c99b62;
+    max-width: 650px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px 25px;
+    text-align: left;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.letter-paper h2 {
+    font-family: 'Great Vibes',cursive;
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 25px;
+    color: #9b5266;
+}
+
+.letter-content {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 20px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.close-btn {
+    position: sticky;
+    top: 0;
+    float: right;
+    background: #a4516b;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* PAGE 4: PROMISES FOR 2027 */
+
+.future-section {
+    padding: 18px 15px;
+    background: rgba(255,255,255,.35);
+    border-top: 1px solid rgba(198,162,100,.4);
+    border-bottom: 1px solid rgba(198,162,100,.4);
+}
+
+.future-section h2 {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(48px,8vw,75px);
+    color: #9b5266;
+    font-weight: normal;
+}
+
+.future-section p {
+    max-width: 650px;
+    margin: 15px auto;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 21px;
+    line-height: 1.5;
+    color: #704052;
+}
+
+.future-list {
+    max-width: 550px;
+    margin: 18px auto;
+    text-align: left;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #815365;
+}
+
+.future-list div {
+    border-bottom: 1px solid rgba(198,162,100,.25);
+    padding: 3px 0;
+}
+
+/* PAGE 5: FINAL MESSAGE */
+
+#finalPage {
+    padding: 18px 18px 85px;
+}
+
+#finalPage .final-card {
+    width: min(760px,100%);
+    max-height: 100%;
+    overflow: hidden;
+    margin: auto;
+    padding: clamp(20px,4vh,38px) clamp(16px,4vw,45px);
+        border: 1px solid #c99b62;
+    outline: 1px solid rgba(177,123,53,.25);
+    outline-offset: 5px;
+    border-radius: 18px;
+    background: rgba(255,250,246,.82);
+    box-shadow: 0 15px 45px rgba(143,64,89,.12);
+    position: relative;
+    overflow: hidden;
+}
+
+#finalPage .final-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(201,155,98,.22);
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+#finalPage .final-card::after {
+    content: "♡";
+    position: absolute;
+    right: 22px;
+    bottom: 8px;
+    color: rgba(180,105,126,.10);
+    font-family: 'Great Vibes',cursive;
+    font-size: 100px;
+    pointer-events: none;
+}
+
+#finalPage .final-top {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #b17b35;
+    margin-bottom: 12px;
+}
+
+#finalPage .final-title {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(45px,7vw,72px);
+    font-weight: normal;
+    color: #9b5266;
+    line-height: 1.1;
+}
+
+#finalPage .final-ornament {
+    color: #c28e50;
+    font-size: 23px;
+    margin: 12px 0;
+    letter-spacing: 7px;
+}
+
+#finalPage .final-message {
+    max-width: 590px;
+    margin: 0 auto;
+    color: #704052;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(16px,2.1vw,20px);
+    line-height: 1.55;
+}
+
+#finalPage .final-highlight {
+    max-width: 520px;
+    margin: 18px auto;
+    padding: 14px 18px;
+    border-left: 2px solid #c99b62;
+    border-right: 2px solid #c99b62;
+    background: rgba(247,220,225,.38);
+    color: #9b5266;
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(27px,4vw,38px);
+    line-height: 1.25;
+}
+
+#finalPage .forever-title {
+    font-family: 'Great Vibes',cursive;
+    color: #9b5266;
+    font-size: clamp(38px,6vw,58px);
+    font-weight: normal;
+    margin-top: 10px;
+    line-height: 1.15;
+}
+
+#finalPage .final-promise {
+    color: #815365;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(15px,2vw,19px);
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+#finalPage .final-signature {
+    margin-top: 18px;
+    color: #9b5266;
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(29px,4vw,39px);
+    line-height: 1.2;
+}
+
+#finalPage .final-names {
+    margin-top: 8px;
+    color: #b17b35;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* PAGE 6: THE BIG SURPRISE POPUP */
+
+#surpriseModal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+    background: rgba(65,24,42,.78);
+    backdrop-filter: blur(9px);
+}
+
+#surpriseModal.show {
+    display: flex;
+    animation: surpriseFade .7s ease both;
+}
+
+@keyframes surpriseFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.surprise-card {
+    width: 100%;
+    max-width: 650px;
+    padding: clamp(28px,5vw,55px) clamp(20px,5vw,48px);
+    background:
+        radial-gradient(circle at top,rgba(255,255,255,.95),transparent 60%),
+        linear-gradient(145deg,#fff7f1,#f9dfe5,#fff0e4);
+    border: 3px double #c99b62;
+    outline: 1px solid rgba(255,255,255,.5);
+    outline-offset: 7px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 25px 80px rgba(0,0,0,.25);
+    position: relative;
+    animation: surprisePop .8s cubic-bezier(.18,.89,.32,1.28) both;
+    overflow: hidden;
+}
+
+.surprise-card::before {
+    content: "♡";
+    position: absolute;
+    top: -35px;
+    right: 12px;
+    color: rgba(180,105,126,.10);
+    font-family: 'Great Vibes',cursive;
+    font-size: 150px;
+    transform: rotate(15deg);
+    pointer-events: none;
+}
+
+.surprise-message {
+    text-shadow: 0 3px 15px rgba(155,82,102,.12), 0 0 28px rgba(255,255,255,.7);
+}
+
+.surprise-subtext {
+    letter-spacing: .3px;
+}
+
+@keyframes surprisePop {
+    from {
+        transform: scale(.75) translateY(25px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.surprise-sparkle {
+    font-size: 34px;
+    color: #c28e50;
+    margin-bottom: 12px;
+    letter-spacing: 8px;
+}
+
+.surprise-heading {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(38px,7vw,62px);
+    font-weight: normal;
+    color: #9b5266;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.surprise-message {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(34px,6.5vw,58px);
+    line-height: 1.4;
+    color: #9b5266;
+    text-shadow: 0 3px 15px rgba(155,82,102,.12);
+    margin: 15px auto 20px;
+}
+
+.surprise-subtext {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(20px,3.5vw,27px);
+    font-style: italic;
+    color: #815365;
+    margin-top: 15px;
+}
+
+.surprise-close {
+    margin-top: 28px;
+    padding: 12px 28px;
+    border: 1px solid #c99b62;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#d9ad72,#f7dfae,#d9ad72);
+    color: #713b4e;
+    font-family: 'Poppins',sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.surprise-close:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(177,123,53,.25);
+}
+
+.surprise-heart {
+    font-size: 25px;
+    margin-top: 18px;
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+}
+
+/* RESPONSIVENESS */
+
+@media (max-height:700px) {
+    .page {
+        padding-top: 10px;
+        padding-bottom: 72px;
+    }
+
+    #finalPage .final-card {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    #finalPage .final-ornament {
+        margin: 7px 0;
+    }
+
+    #finalPage .final-highlight {
+        margin: 10px auto;
+        padding: 9px 14px;
+    }
+
+    #finalPage .final-signature {
+        margin-top: 10px;
+    }
+
+    .future-list {
+        font-size: 16px;
+        line-height: 1.5;
+        margin: 10px auto;
+    }
+
+    .future-section p {
+        font-size: 17px;
+        margin: 9px auto;
+    }
+
+    .letter {
+        min-height: 125px;
+    }
+}
+
+@media (max-width:650px) {
+    .page {
+        padding: 18px 12px 82px;
+    }
+
+    .hero h2 {
+        letter-spacing: 2px;
+    }
+
+    .hero .subtitle {
+        font-size: 19px;
+    }
+
+    .countdown-message {
+        font-size: 17px;
+    }
+
+    .time-box {
+        width: 70px;
+    }
+
+    .time-box span {
+        font-size: 30px;
+    }
+
+    .letter-container {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .letter {
+        min-height: 135px;
+        padding: 12px 7px;
+    }
+
+    .letter h3 {
+        font-size: 18px;
+    }
+
+    .letter .icon {
+        font-size: 30px;
+        margin-bottom: 7px;
+    }
+
+    .letter p {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .memory-message {
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .future-list {
+        font-size: 15px;
+        text-align: center;
+        line-height: 1.6;
+    }
+
+    .page-nav {
+        gap: 10px;
+    }
+
+    .page-nav button {
+        min-width: 92px;
+        padding: 10px 13px;
+        font-size: 10px;
+    }
+
+    .page-indicator {
+        min-width: 48px;
+    }
+
+    .surprise-card {
+        padding: 28px 18px;
+    }
+}
+
+@media (max-height:550px) {
+    #finalPage .final-card {
+        padding: 8px 18px;
+    }
+
+    #finalPage .final-title {
+        font-size: 39px;
+    }
+
+    #finalPage .final-message,
+    #finalPage .final-promise {
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    #finalPage .final-highlight {
+        font-size: 24px;
+        margin: 5px auto;
+    }
+
+    #finalPage .final-signature {
+        font-size: 27px;
+        margin-top: 5px;
+    }
+
+    #finalPage .final-ornament {
+        margin: 4px 0;
+    }
+
+    #finalPage .forever-title {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="romantic-stars" id="romanticStars" aria-hidden="true"></div>
+
+<!-- PASSWORD SCREEN -->
+
+<div id="lockScreen">
+    <div class="lock-box">
+
+        <div class="symbol">✧</div>
+
+        <h1>A New Chapter Awaits</h1>
+
+        <p>ONLY FOR THE ONE I LOVE</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter our secret password"
+        >
+
+        <button class="gold-btn" onclick="unlock()">
+            OPEN OUR 2027 ♡
+        </button>
+
+        <div id="error"></div>
+
+    </div>
+</div>
+
+
+<!-- MAIN WEBSITE -->
+
+<div id="mainContent">
+
+<!-- PAGE 1: HERO -->
+
+<div class="page active" data-page="0">
+
+<section class="hero">
+
+    <div class="top-label">
+        ✧ THE BEGINNING OF SOMETHING BEAUTIFUL ✧
+    </div>
+
+    <h1>Welcome 2027</h1>
+
+    <h2>365 NEW DAYS • 12 NEW CHAPTERS</h2>
+
+    <div class="divider">✦ ❀ ✦</div>
+
+    <p class="subtitle">
+        Another year has arrived,<br>
+        and my favourite part of it<br>
+        is knowing that I have you.
+    </p>
+
+    <div class="divider">❦</div>
+
+    <p style="font-family:'Great Vibes';font-size:36px;color:#9b5266;">
+        A new year, with my forever person ❤️
+    </p>
+
+    <div class="scroll-text">
+        YOUR STORY, ONE PAGE AT A TIME ✨
+    </div>
+
+</section>
+</div>
+
+
+<!-- PAGE 2: COUNTDOWN -->
+
+<div class="page" data-page="1">
+
+<section class="countdown-section">
+
+    <div class="small-heading">
+        A MOMENT WE WILL REMEMBER
+    </div>
+
+    <h2>Cheers to 2027!</h2>
+
+    <p class="countdown-message">
+        One more year of laughter, love, little arguments,
+        silly moments, beautiful memories and endless togetherness.
+
+        <br><br>
+
+        Here's to making this year our most beautiful one yet.
+    </p>
+
+    <div class="divider">✧ ✧ ✧</div>
+
+    <div class="small-heading">
+        COUNTDOWN TO OUR NEW BEGINNING
+    </div>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <span id="days">00</span>
+            <small>DAYS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+        </div>
+
+    </div>
+
+    <div id="newYearStatus" class="newyear-wish">
+        Something beautiful is waiting for us ❤️
+    </div>
+
+</section>
+</div>
+
+
+<!-- PAGE 3: PROMISES WE MADE LAST YEAR -->
+
+<div class="page" data-page="2">
+
+<section class="promises">
+
+    <div class="small-heading">
+        BEFORE WE BEGIN ANOTHER CHAPTER
+    </div>
+
+    <h1 class="section-heading">
+        Promises We Made Last Year
+    </h1>
+
+    <p class="section-subtitle">
+        TWO HEARTS • TWO LETTERS • ONE STORY
+    </p>
+
+    <div class="divider">❀ ❦ ❀</div>
+
+    <p class="memory-message">
+        Before stepping into another year,
+        let's take a little moment to look back.
+
+        <br><br>
+
+        Remember the promises we made to each other?
+        The words we said, the dreams we shared,
+        and the little things we promised to never forget.
+
+        <br><br>
+
+        These letters hold a piece of our last year.
+        Let's open them once again and remember
+        everything we promised.
+    </p>
+
+    <div class="letter-container">
+
+        <div class="letter" onclick="openLetter(1)">
+
+            <div class="icon">💌</div>
+
+            <h3>Meghana's Promises</h3>
+
+            <p>WORDS FROM HER HEART</p>
+
+            <p style="margin-top:15px;">❦</p>
+
+        </div>
+
+        <div class="letter" onclick="openLetter(2)">
+
+            <div class="icon">💍</div>
+
+            <h3>Archit's Promises</h3>
+
+            <p>WORDS FROM HIS HEART</p>
+
+            <p style="margin-top:15px;">❦</p>
+
+        </div>
+
+    </div>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <p style="font-family:'Great Vibes';font-size:30px;color:#9b5266;">
+        Some promises deserve to last forever.
+    </p>
+
+</section>
+</div>
+
+
+<!-- LETTER POPUP -->
+
+<div id="letterModal">
+
+    <div class="letter-paper">
+
+        <button class="close-btn" onclick="closeLetter()">
+            CLOSE ✕
+        </button>
+
+        <h2 id="letterTitle"></h2>
+
+        <div class="letter-content" id="letterContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- PAGE 4: OUR PROMISES FOR 2027 -->
+
+<div class="page" data-page="3">
+
+<section class="future-section">
+
+    <div class="small-heading">
+        LOOKING FORWARD
+    </div>
+
+    <h2>Our Promises for 2027</h2>
+
+    <div class="divider">❀ ❦ ❀</div>
+
+    <p>
+        A new year means new memories,
+        new experiences and new dreams.
+
+        But some things will never change.
+        My choice to love you will always remain.
+    </p>
+
+    <div class="future-list">
+
+        <div>♡ To choose each other, every single day.</div>
+
+        <div>♡ To understand each other even in silence.</div>
+
+        <div>♡ To celebrate every little achievement together.</div>
+
+        <div>♡ To make more beautiful memories.</div>
+
+        <div>♡ To stand beside each other through everything.</div>
+
+        <div>♡ To never stop making each other smile.</div>
+
+        <div>♡ To keep falling in love, again and again.</div>
+
+    </div>
+
+    <div class="divider">✧</div>
+
+    <p style="font-family:'Great Vibes';font-size:37px;color:#9b5266;">
+        New year, same person, stronger love. ❤️
+    </p>
+
+</section>
+</div>
+
+
+<!-- PAGE 5: OUR FOREVER -->
+
+<div class="page" data-page="4" id="finalPage">
+
+    <section class="final-card">
+
+        <div class="final-top">
+            ✧ A NEW YEAR • A FOREVER LOVE ✧
+        </div>
+
+        <h1 class="final-title">
+            To Another Year of Us
+        </h1>
+
+        <div class="final-ornament">
+            ✦ ❀ ✦
+        </div>
+
+        <p class="final-message">
+
+            I don't know what this new year has planned
+            for us, but I know one thing for certain.
+
+            <br><br>
+
+            There will be beautiful days, unexpected
+            challenges, countless laughs and perhaps
+            a few tears.
+
+            <br><br>
+
+            But I don't wish for a perfect year.
+            I just wish for a year with you.
+
+        </p>
+
+        <div class="final-highlight">
+            More memories, more adventures,
+            and a thousand more reasons to love you.
+        </div>
+
+        <div class="final-ornament">
+            ❦ 💍 ❦
+        </div>
+
+        <h2 class="forever-title">
+            Will You Be Mine Forever?
+        </h2>
+
+        <p class="final-promise">
+
+            Here's to our yesterday,<br>
+            our today,<br>
+            and every tomorrow we get to share.
+
+        </p>
+
+        <div class="final-signature">
+            Happy New Year, My Love! ❤️
+        </div>
+
+        <div class="final-names">
+            MEGHANA & ARCHIT • ONE LOVE • ENDLESS YEARS
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- THE SURPRISE POPUP -->
+
+<div id="surpriseModal">
+
+    <div class="surprise-card">
+
+        <div class="surprise-sparkle">
+            ✧ ✦ ✧
+        </div>
+
+        <h2 class="surprise-heading">
+            One More Surprise, My Love!
+        </h2>
+
+        <div class="divider">
+            ❀ ❦ ❀
+        </div>
+
+        <div class="surprise-message">
+
+            I love you Meghanaaaa,<br>
+            My Love,<br>
+            My Jannuuu,<br>
+            My Bangaram,<br>
+            My Priyatama,<br>
+            My Wife,<br>
+            My Life,<br>
+            My Everything ❤️
+
+        </div>
+
+        <div class="surprise-ornament">
+            ✦ ♡ ✦
+        </div>
+
+        <p class="surprise-subtext">
+            I'll be screaming this till eternity.
+        </p>
+
+        <div class="surprise-heart">
+            ❤️
+        </div>
+
+        <button class="surprise-close" onclick="closeSurprise()">
+            I LOVE YOU TOO ♡
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- PAGE NAVIGATION -->
+
+<div class="page-nav" id="pageNav">
+
+    <button id="prevPage" onclick="changePage(-1)" disabled>
+        ← BACK
+    </button>
+
+    <span class="page-indicator" id="pageIndicator">
+        1 / 5
+    </span>
+
+    <button id="nextPage" onclick="changePage(1)">
+        NEXT →
+    </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* PASSWORD PROTECTION */
+
+const PASSWORD = "Bangaram1111";
+
+function unlock() {
+
+    const entered =
+        document.getElementById("password").value;
+
+    if (entered === PASSWORD) {
+
+        document.getElementById("lockScreen").style.display = "none";
+
+        document.getElementById("mainContent").style.display = "block";
+
+        showPage(0);
+
+        startFloatingWords();
+        startRosePetals();
+        createRomanticStars();
+
+        updateCountdown();
+
+    } else {
+
+        document.getElementById("error").innerText =
+            "Wrong password! Try again, my love ❤️";
+
+    }
+
+}
+
+document.getElementById("password").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            unlock();
+        }
+
+    }
+);
+
+
+/* PAGE NAVIGATION */
+
+let currentPage = 0;
+const totalPages = 5;
+
+function showPage(pageNumber) {
+
+    currentPage = Math.max(
+        0,
+        Math.min(totalPages - 1,pageNumber)
+    );
+
+    document.querySelectorAll("#mainContent .page").forEach(
+        (page,index) => {
+
+            page.classList.toggle(
+                "active",
+                index === currentPage
+            );
+
+        }
+    );
+
+    document.getElementById("prevPage").disabled =
+        currentPage === 0;
+
+    document.getElementById("nextPage").innerText =
+        currentPage === totalPages - 1
+            ? "ONE MORE SURPRISE ♡"
+            : "NEXT →";
+
+    document.getElementById("pageIndicator").innerText =
+        (currentPage + 1) + " / " + totalPages;
+
+}
+
+
+/* NEXT / BACK BUTTON */
+
+function changePage(direction) {
+
+    if (currentPage === totalPages - 1 && direction === 1) {
+
+        openSurprise();
+
+        return;
+
+    }
+
+    showPage(currentPage + direction);
+
+}
+
+
+/* SURPRISE POPUP */
+
+function openSurprise() {
+
+    document.getElementById("surpriseModal").classList.add("show");
+
+    createSurpriseHearts();
+
+}
+
+function closeSurprise() {
+
+    document.getElementById("surpriseModal").classList.remove("show");
+
+}
+
+
+/* LITTLE HEARTS FOR THE SURPRISE */
+
+function createSurpriseHearts() {
+
+    const heartSymbols = ["❤️","💕","💗","💖","💘","✨"];
+
+    for (let i = 0; i < 22; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating-word";
+
+        heart.innerText =
+            heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+        heart.style.left = Math.random() * 90 + "%";
+
+        heart.style.bottom = "-30px";
+
+        heart.style.fontSize =
+            (18 + Math.random() * 20) + "px";
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+        heart.style.zIndex = "3001";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        },10000);
+
+    }
+
+}
+
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown",function(event) {
+
+    if (
+        document.getElementById("mainContent").style.display !== "block"
+    ) return;
+
+    if (
+        document.getElementById("letterModal").style.display === "flex"
+    ) return;
+
+    if (
+        document.getElementById("surpriseModal").classList.contains("show")
+    ) {
+
+        if (event.key === "Escape") {
+            closeSurprise();
+        }
+
+        return;
+
+    }
+
+    if (event.key === "ArrowRight") {
+        changePage(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        changePage(-1);
+    }
+
+});
+
+
+/* NEW YEAR COUNTDOWN */
+
+const newYearDate =
+    new Date("2027-01-01T00:00:00+05:30");
+
+function updateCountdown() {
+
+    const now = new Date();
+
+    const difference = newYearDate - now;
+
+    if (difference <= 0) {
+
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+
+        document.getElementById("newYearStatus").innerText =
+            "Happy New Year 2027, My Love! ❤️";
+
+        return;
+
+    }
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("days").innerText =
+        String(days).padStart(2,"0");
+
+    document.getElementById("hours").innerText =
+        String(hours).padStart(2,"0");
+
+    document.getElementById("minutes").innerText =
+        String(minutes).padStart(2,"0");
+
+    document.getElementById("seconds").innerText =
+        String(seconds).padStart(2,"0");
+
+}
+
+setInterval(updateCountdown,1000);
+
+
+/* FLOATING ROMANTIC WORDS */
+
+const words = [
+
+    "Happy New Year ❤️",
+    "My Bangaram",
+    "Forever Together",
+    "2027 ✨",
+    "My Meghana",
+    "Your Archit",
+    "My Love",
+    "Endless Love",
+    "Only Yours",
+    "My Favourite Person",
+    "I Choose You",
+    "Our Forever",
+    "My Prapancham",
+    "New Beginnings ❤️"
+
+];
+
+let floatingStarted = false;
+
+function startFloatingWords() {
+
+    if (floatingStarted) return;
+
+    floatingStarted = true;
+
+    setInterval(() => {
+
+        const word = document.createElement("div");
+
+        word.className = "floating-word";
+
+        word.innerText =
+            words[Math.floor(Math.random() * words.length)];
+
+        word.style.left =
+            Math.random() * 90 + "%";
+
+        word.style.fontSize =
+            (18 + Math.random() * 18) + "px";
+
+        document.body.appendChild(word);
+
+        setTimeout(() => {
+            word.remove();
+        },12000);
+
+    },1200);
+
+}
+
+
+/* DREAMY ROMANTIC DETAILS */
+
+function createRomanticStars() {
+    const layer = document.getElementById("romanticStars");
+    if (!layer || layer.dataset.ready === "yes") return;
+
+    layer.dataset.ready = "yes";
+    for (let i = 0; i < 34; i++) {
+        const star = document.createElement("span");
+        star.className = "romantic-star";
+        star.textContent = ["✧", "✦", "·", "♡"][Math.floor(Math.random() * 4)];
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 5 + "s";
+        star.style.animationDuration = (3.5 + Math.random() * 4) + "s";
+        layer.appendChild(star);
+    }
+}
+
+let petalsStarted = false;
+
+function startRosePetals() {
+    if (petalsStarted) return;
+    petalsStarted = true;
+
+    setInterval(() => {
+        const petal = document.createElement("div");
+        petal.className = "rose-petal";
+        petal.textContent = ["❀", "✿", "♡"][Math.floor(Math.random() * 3)];
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.fontSize = (13 + Math.random() * 13) + "px";
+        petal.style.animationDuration = (10 + Math.random() * 9) + "s";
+        document.body.appendChild(petal);
+
+        setTimeout(() => petal.remove(), 20000);
+    }, 1800);
+}
+
+
+/* PROMISE LETTERS */
+
+const letters = {
+
+    1: {
+
+        title: "Meghana's Promises 💕",
+
+        content: `
+My baby
+
+First of all, I want you to know that I'm writing this letter with all my heart. Every word here carries my feelings, and every promise I make is something I genuinely want to stand by it
+
+Archit, after reading your letter, I realised how beautifully you imagine our future. You talked about marriage, distance, families, difficulties and all the dreams you want to fulfil with me. And today, I want to make some promises of my own
+
+I know our journey isn't going to be easy. Different states, around 1500 km of distance, different cultures, family expectations and so many uncertainties. But I don't want these challenges to decide our story. I want us to write it together.
+
+So, here are my promises to you.
+
+1. I'll never give up on us just because things get difficult.
+
+There will be days when we misunderstand each other, when distance feels unbearable or when life gets stressful. But I promise I'll always try to communicate instead of silently giving up.
+
+I don't want one bad day to make us forget all our beautiful days. I'll listen to you, understand your feelings and work through problems with you.
+
+2. I'll always be loyal and honest with you.
+
+I promise to respect the trust you place in me. I'll never intentionally play with your feelings or make you question where you stand in my life.
+
+I want our relationship to be built on honesty, trust and mutual respect. You deserve clarity, not confusion.
+
+3. I'll support your dreams as much as I want you to support mine.
+
+Archit, I don't want you to sacrifice your ambitions for me. I want to see you succeed, achieve your goals and become the person you've always dreamed of becoming.
+
+I'll celebrate your victories, encourage you when things don't go according to plan and remind you of your capabilities whenever you doubt yourself.
+
+Your dreams matter to me too.
+
+4. I'll never let distance make you feel unloved.
+
+I know we cannot always be physically together. ( One day we will )  Persent we r having calls, messages and little conversations.
+
+But I'll make an effort to make you feel valued even from miles away. I want you to feel that you're important to me, even on the busiest days.
+
+1500 km might separate our cities, but I don't want it to create emotional distance between us.
+
+5. I'll accept you with your imperfections.
+
+I don't expect you to be perfect, Archit. You can have bad days, make mistakes, feel confused or sometimes need your own space.
+
+I promise not to expect perfection from you. I want to understand the real you, not just the version of you that is always happy and cheerful.
+
+You don't have to pretend to be strong around me.
+
+6. I'll never let ego become bigger than our relationship.
+
+We might fight. We might disagree. Sometimes we might even hurt each other's feelings without intending to.
+
+But I promise I'll try to put understanding before ego. I'll tell you what's bothering me instead of expecting you to read my mind.
+
+I want us to solve problems together, not turn against each other.
+
+7. I'll keep choosing you, but I'll also respect myself and you.
+
+I want our relationship to be a place where both of us feel free, respected and appreciated.
+
+I don't want either of us to feel controlled, pressured or forced to prove our love every day.
+
+I want us to choose each other because we genuinely want to, not because we're afraid of losing each other.
+
+8. I'll never stop making little memories with you.
+
+Even after years, I want our relationship to have the same excitement.
+
+I want silly conversations, random laughter, unexpected surprises, teasing, celebrations, adventures and all those little moments that make ordinary days special. ( Diwali)
+
+I don't want us to become strangers just because time passes.
+
+9. I'll respect our families and give our future the patience it deserves.
+
+I know our marriage dreams might come with challenges. Convincing families and bringing two different backgrounds together may take time.
+
+I cannot promise that everything will happen exactly as we imagine, but I promise I'll approach our future with maturity, patience and honesty.
+
+Let's build our future thoughtfully, without rushing or hurting the people around us.
+
+10. I'll always remember why we started.
+
+There might be a time when life becomes busy, responsibilities increase and things aren't as exciting as they are today.
+
+But I want us to remember these letters, our conversations, our dreams and the happiness we felt while imagining our future.
+
+I never want us to take each other for granted
+
+Archit, I don't need expensive gifts or grand gestures.
+
+I want you to:
+
+- Never stop communicating with me.
+- Never hide your problems just to appear strong.
+- Respect my dreams, opinions and individuality.
+- Never make me feel that my feelings don't matter.
+- Keep working towards your own future.
+- Give me patience when I don't understand something.
+- Remember that love is not just about promises; it's also about everyday actions.
+
+And most importantly, never stop being yourself.
+
+---
+
+One Last Thing...
+
+Archit, I don't know exactly what our future looks like. I don't know how many challenges we'll face or how long our journey will be.
+
+But I know that I want a future where we both grow, achieve our dreams, make our families proud and create beautiful memories.
+
+Someday, if life gives us the opportunity to fulfil everything we've imagined, I want to look back at this letter and remember the two people who once dreamed about a future together.
+
+I want those 1500 km to become just a distance we once used to talk about.
+
+I want our dreams to become memories, our plans to become experiences and our promises to become actions.
+
+I'm not promising you a perfect love story. I'm promising to give our story honesty, patience, respect, effort and genuine love.
+
+So, Archit, keep dreaming. Keep growing. Keep smiling and keep my Lil archuu happy
+
+And let's take our future one step at a time. 
+
+Yours and only yours
+
+With all my love, today and always.`
+
+    },
+
+    2: {
+
+        title: "Archit's Promises 💗",
+
+        content: `My Favourite Person,
+
+Promise for Our Marriage
+Hiii My Bangaram💕
+
+First thing I want to make clear everything I'll write in this letter, I mean it with my whole heart and will follow it till my last breath.
+Meghana, I am writing this letter to promise you our marriage. Jo ki bohot mushkil hone wali hai. Alag states, around 1500 km distance, 24 hours ka travel, different cultures, aur dono ki families hi love marriage ke against. Kya kismat hai humari?
+
+Par meri kismat achhi hai. Itni saari problems ke baad bhi tumhare pyaar mein pad gaya. Lucky toh hoon main, aur ab toh tumne bhi bol diya hai ki main tumhara lucky charm hoon. But to be honest, you're my lucky charm, Meghana.
+
+Meri koi life nahi thi, ab hai. Koi dreams nahi the, ab hain. Jabse tum meri life mein aayi ho, I've started looking forward to things I never even imagined before. Jabse tumhe apne hallucinations ke baare mein bataya tha, woh bhi khatam ho gaye. Main ghar gaya tha, aur iss baar mere brain mein ek single noise bhi nahi thi. All I had was love for you.
+
+You make me feel loved. You make me feel as if I belong to someone. And that someone is you, Meghana, who belongs to me. Jab tum likhti ho ki "There is only one boy in my life; that's you." I feel like I have everything now. The only thing I want is to make you mine lawfully and officially.
+
+Now, about our marriage. Everything is uncertain, bohot time hai abhi, and we don't know how things will turn out. But there are a few promises I want to make to you.
+-----I'll never leave you, no matter what happens.
+Even if things get difficult, even if we have fights, or even if circumstances aren't in our favor, I'll never give up on you or us. I'll always be there. Even if you push me away (promise me you would never push me away), I'll still want to be by your side. I don't want to leave you, Meghana. Not now, not ever.
+-----I'll never be with anyone else.
+Forget being with anyone; I won't even think of anyone other than you. Waise tumhare alawa kisi ke baare mein soch bhi nahi pata hoon. Na hi abhi, na hi shaadi ke baad. You're the only girl in my life, and I've started cutting myself off from all other girls. Waise hai bhi nahi, but jitni hain unse bhi khatam kar dunga. I want you to be the only girl I ever love this way.
+-----No matter whom I have to convince or how much I have to struggle, I'll fight for us.
+Apne parents ko mana lunga, tumhare parents ke pairon mein girkar, gidgida kar mana lunga, par koi bhi stone unturned nahi chhodunga. I know it won't be easy, but I promise I'll do everything in my power to make this marriage happen. I won't let the distance, different cultures, or family objections stop me from trying. I want to marry you, and I'll fight for that.
+-----This is an important one. I'll never change.
+I'll always be the same Archit whom you love now. I don't want you to ever feel that the boy you fell in love with has changed. I'll always love you the same way, care for you the same way, and make you feel special. I want to remain your Archit, your Deewana, your Babyyy, and your Nannaa, even after years of marriage.
+
+
+Now, all I need is for you to promise me the same.
+I want you to promise me that you'll never leave me, no matter how difficult things get. Chahe kitni bhi problems aayein, chahe distance ho, family pressure ho, ya humare beech kabhi fights ho, please never give up on us. Agar kabhi things get difficult, toh mujhse door jaane ke bajaye mere paas aana. Let me know what's bothering you, let me understand you, and let me make things right. I don't want us to run away from our problems. I want us to face them together, holding each other's hands.
+
+Promise me that you'll always be by my side, not just when everything is going well, but also when things aren't. Jab main low feel karun, jab mujhe khud par doubt ho, ya jab life bohot difficult lagne lage, I want to know that I have you. And I promise I'll be that person for you too. I want us to be each other's comfort, support system, and safest place.
+
+Promise me that you'll always choose me and love me the same way. Haan, I know love changes with time, but I don't want it to fade. I want you to keep falling in love with me, even when we're old, even when life gets boring, and even when we're busy with our responsibilities. I want those little I love yous, random kisses, silly fights, unnecessary teasing, and all the little things that make us US to stay forever.
+
+Aur ek baat, agar koi mujhse better mil bhi jaye, tab bhi mujhe hi choose karna. Not because you have to, but because you still want to. Kyuki koi bhi mere jitna pyaar tumse nahi karega, koi bhi tumhari itni fikr nahi karega, aur koi bhi tumhe meri tarah apni poori duniya nahi banayega. I know I'm not perfect, but I promise I'll always try to become a better person for you and for us.
+
+Promise me that you'll fight for our marriage just as much as I will. Jab families ko convince karne ki baari aaye, jab distance humari patience test kare, ya jab circumstances humare against ho, I want us to stand together. Main akela nahi ladna chahta, Meghana. I want us both to fight for the future we've dreamt of. I want to know that when I say "We'll make it happen," you'll hold my hand and say "Yes, we will."
+
+And please, promise me that you'll never stop sharing things with me. Your happiness, your sadness, your stupid little thoughts, your insecurities, your dreams, everything. I want to know what's going on in that pretty little head of yours. Kabhi bhi aisa mat sochna ki tum mujhe pareshan karogi ya main tumhari baatein nahi samjhunga. I want to be involved in every little part of your life.
+
+Also, one more thing: promise me we'll do all the things we've dreamt of. All those places we want to visit, all those things we want to try, all those plans we've made, and all those little moments we've imagined. I want to actually live them with you. I want to travel with you, celebrate festivals with you, go on dates, make memories, have our own little home, and experience all the things we've talked about. I don't want our dreams to remain just conversations in our chats.
+
+And lastly, promise me that even after marriage, you'll never stop being my Meghana. I'll still want to be your Babyyy, your Deewana, and the boy you annoy and pamper. Shaadi ke baad bhi mujhe tumhara attention chahiye hoga, tumhara pyaar chahiye hoga, aur tumhare woh saare cute names sunne honge. I don't want marriage to change the way we love each other; I want it to give us even more reasons to love each other.
+
+Bas itna hi chahiye tumse, My Bangaram. Just keep choosing me, keep loving me, and keep fighting for us. I'll do the same, for as long as I live. ❤️
+Meghana, I know we have a long way to go. I know things won't be easy, and I know we'll have to be patient. But I am ready for all of it, as long as I have you beside me.
+
+I am not just promising you a relationship. I'm promising you a future, a marriage, and a lifetime of choosing you.
+I want to marry you, Meghana. Only you. And I'll do everything I can to make that happen.
+
+Yours and only yours,
+Your Wife Archit ❤️
+
+`
+
+    }
+
+};
+
+
+/* OPEN LETTER */
+
+function openLetter(number) {
+
+    document.getElementById("letterTitle").innerText =
+        letters[number].title;
+
+    document.getElementById("letterContent").innerText =
+        letters[number].content;
+
+    document.getElementById("letterModal").style.display =
+        "flex";
+
+}
+
+
+/* CLOSE LETTER */
+
+function closeLetter() {
+
+    document.getElementById("letterModal").style.display =
+        "none";
+
+}
+
+
+/* CLOSE LETTER BY CLICKING OUTSIDE */
+
+document.getElementById("letterModal").addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === this) {
+            closeLetter();
+        }
+
+    }
+);
+
+
+/* ESC KEY FOR LETTER */
+
+document.addEventListener("keydown",function(event) {
+
+    if (event.key === "Escape") {
+        closeLetter();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
